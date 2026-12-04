@@ -173,7 +173,7 @@ $allPassed = $failCount === 0;
                         <th style="width:12%">Kết quả</th>
                         <th>Chi tiết</th>
                     </tr>
-                </thead> 
+                </thead>
                 <tbody>
                     <?php foreach ($results as $r): ?>
                     <tr>
