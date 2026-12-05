@@ -193,7 +193,7 @@ $allPassed = $failCount === 0;
 
 
     <p class="text-muted small mt-3">
-        Database: <code>family_finance</code> &mdash; dữ liệu test được tự xóa sau khi kiểm thử (AGENTS.md Mục 11).
+        Database: <code>family_finance</code> &mdash; dữ liệu test được tự xóa sau khi kiểm thử.
     </p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
