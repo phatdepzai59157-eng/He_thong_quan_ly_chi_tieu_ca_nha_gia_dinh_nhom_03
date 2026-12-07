@@ -3,7 +3,7 @@
 
 /**
  * US03-01 – Trang hiển thị thông tin cá nhân.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nhan_gia_dinh_nhom_03/auth/profile.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/auth/profile.php
  *
  * - Chặn người dùng chưa đăng nhập bằng requireLogin().
  * - Hiển thị thông tin hồ sơ (getUserProfileById) + ngày tạo tài khoản (chỉ đọc).
