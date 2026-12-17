@@ -1,0 +1,71 @@
+/**
+ * Family Finance - style dùng chung (đồng bộ Bootstrap 5.3).
+ *
+ * Mục đích: chuẩn hóa màu nền, bo góc thẻ và khoảng cách giữa các trang
+ * Sprint 1-2, làm nền sẵn cho Sprint 3-4. Giữ file gọn nhẹ, chỉ chứa
+ * những gì Bootstrap chưa mặc định hóa theo dự án.
+ */
+
+:root {
+  /* Nền xám nhạt thống nhất cho toàn hệ thống. */
+  --ff-bg: #f5f7fb;
+  /* Bo góc thẻ thống nhất (Bootstrap 5.3 dùng --bs-card-border-radius). */
+  --bs-card-border-radius: 0.75rem;
+}
+
+/* Nền trang: dùng chung cho cả các trang chưa có navbar (login/register). */
+body,
+body.bg-light {
+  background-color: var(--ff-bg);
+}
+
+/* ---------------------------------------------------------------- Thẻ (card) */
+.card {
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------- Thanh điều hướng */
+.ff-user-name {
+  white-space: normal;
+}
+
+/* Nút Đăng xuất: không bao giờ bị cắt chữ. */
+.ff-logout,
+.ff-logout:hover,
+.ff-logout:focus {
+  white-space: nowrap;
+}
+
+.navbar .nav-item {
+  flex-shrink: 0;
+}
+
+/* Trên màn hình vừa, các mục menu cuộn xuống dòng thay vì bóp méo chữ. */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* --------------------------------------------------------------- Chân trang */
+.ff-footer {
+  background-color: #fff;
+}
+
+/* ------------------------------------------------------------ Khoảng cách trang */
+main.container {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Tiêu đề trang thống nhất mọi trang. */
+main.container > .row h1.h4 {
+  margin-bottom: 1rem;
+}

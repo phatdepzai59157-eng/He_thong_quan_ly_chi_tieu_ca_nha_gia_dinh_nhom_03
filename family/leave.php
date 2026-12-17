@@ -1,9 +1,8 @@
 <?php
 
-
 /**
  * US14-01 – Trang xác nhận và nút rời khỏi nhóm gia đình.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/leave.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/family/leave.php
  *
  * - Chặn người dùng chưa đăng nhập bằng requireLogin().
  * - Nạp $membership (getCurrentFamilyMembership) và $leaveRuleError
@@ -22,50 +21,25 @@
  * - leave_process.php (US14-02, đích POST của biểu mẫu - chưa tồn tại)
  */
 
-
 require_once __DIR__ . '/../includes/auth_guard.php';
 requireLogin('../auth/login.php');
-
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../models/family_leave_model.php';
 require_once __DIR__ . '/../includes/val_family_leave.php';
 
-
 $userId = getCurrentUserId();
-
 
 // Thông tin nhóm hiện tại + điều kiện được rời nhóm (Owner/Admin -> khác '').
 $membership = getCurrentFamilyMembership($pdo, $userId);
 $leaveRuleError = ($membership !== false) ? validateFamilyLeaveCondition($membership, $userId) : '';
 ?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rời khỏi nhóm gia đình - Family Finance</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
-
-<div class="container py-4">
+<?php $pageTitle = 'Rời khỏi nhóm gia đình'; ?>
+<?php require_once __DIR__ . '/../includes/header.php'; ?>
     <div class="row justify-content-center">
         <div class="col-12 col-lg-9 col-xl-8">
 
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                <h1 class="h4 mb-0">Rời khỏi nhóm gia đình</h1>
-                <nav class="d-flex flex-wrap gap-2">
-                    <a href="members.php" class="btn btn-sm btn-outline-primary">Danh sách thành viên</a>
-                    <a href="create.php" class="btn btn-sm btn-outline-success">Tạo nhóm gia đình</a>
-                    <a href="../transactions/list.php" class="btn btn-sm btn-outline-secondary">Danh sách giao dịch</a>
-                    <a href="../auth/profile.php" class="btn btn-sm btn-outline-secondary">Hồ sơ cá nhân</a>
-                    <a href="../auth/logout.php" class="btn btn-sm btn-outline-danger">Đăng xuất</a>
-                </nav>
-            </div>
-
+            <h1 class="h4 mb-3">Rời khỏi nhóm gia đình</h1>
 
             <div class="card shadow-sm mb-3">
                 <div class="card-header bg-white"><strong>Rời khỏi nhóm gia đình</strong></div>
@@ -74,19 +48,7 @@ $leaveRuleError = ($membership !== false) ? validateFamilyLeaveCondition($member
                 </div>
             </div>
 
-
-            <p class="text-center text-muted small">
-                Family Finance - Quản lý chi tiêu cá nhân &amp; gia đình
-            </p>
-
-
         </div>
     </div>
-</div>
 
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-
-
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

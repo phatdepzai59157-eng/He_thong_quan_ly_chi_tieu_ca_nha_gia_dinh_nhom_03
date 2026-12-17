@@ -1,9 +1,8 @@
 <?php
 
-
 /**
  * US13-01 – Trang hiển thị danh sách thành viên gia đình.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03 /family/members.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/family/members.php
  *
  * - require members_process.php (US13-02): xác thực đăng nhập, kiểm tra quyền
  *   thuộc nhóm và nạp sẵn $family, $members, $membership, $currentUserId,
@@ -21,39 +20,17 @@
  * - create.php, ../transactions/list.php, ../auth/profile.php, ../auth/logout.php
  */
 
-
 require_once __DIR__ . '/members_process.php';
-
 
 // Lỗi truy cập (hoặc chưa có nhóm) -> hiển thị Alert thay vì bảng.
 $hasError = ($errorMessage !== '' || $family === false);
 ?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Danh sách thành viên gia đình - Family Finance</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
-
-<div class="container py-4">
+<?php $pageTitle = 'Danh sách thành viên gia đình'; ?>
+<?php require_once __DIR__ . '/../includes/header.php'; ?>
     <div class="row justify-content-center">
         <div class="col-12 col-lg-9 col-xl-8">
 
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                <h1 class="h4 mb-0">Danh sách thành viên gia đình</h1>
-                <nav class="d-flex flex-wrap gap-2">
-                    <a href="create.php" class="btn btn-sm btn-outline-primary">Tạo nhóm gia đình</a>
-                    <a href="../transactions/list.php" class="btn btn-sm btn-outline-success">Danh sách giao dịch</a>
-                    <a href="../auth/profile.php" class="btn btn-sm btn-outline-secondary">Hồ sơ cá nhân</a>
-                    <a href="../auth/logout.php" class="btn btn-sm btn-outline-danger">Đăng xuất</a>
-                </nav>
-            </div>
-
+            <h1 class="h4 mb-3">Danh sách thành viên gia đình</h1>
 
             <?php if ($hasError): ?>
                 <!-- Lỗi truy cập / chưa có nhóm gia đình. -->
@@ -88,7 +65,6 @@ $hasError = ($errorMessage !== '' || $family === false);
                     </div>
                 </div>
 
-
                 <!-- Bảng danh sách thành viên. -->
                 <div class="card shadow-sm mb-3">
                     <div class="card-body p-0">
@@ -119,19 +95,7 @@ $hasError = ($errorMessage !== '' || $family === false);
                 </div>
             <?php endif; ?>
 
-
-            <p class="text-center text-muted small">
-                Family Finance - Quản lý chi tiêu cá nhân &amp; gia đình
-            </p>
-
-
         </div>
     </div>
-</div>
 
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-
-
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
