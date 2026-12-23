@@ -3,8 +3,7 @@
 
 /**
  * US19-01 – Trang hiển thị tình trạng cảnh báo ngân sách.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03
-/dashboard/budget_alerts.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/dashboard/budget_alerts.php
  *
  * - Nạp sẵn dữ liệu qua budget_alerts_process.php (require_once ở đầu file):
  *   $alertItems, $allAlertItems, $alertSummary, $filters, $membership,
@@ -32,14 +31,26 @@ require_once __DIR__ . '/budget_alerts_process.php';
 $pageTitle = 'Cảnh báo ngân sách';
 require_once __DIR__ . '/../includes/header.php';
 ?>
+    <h1 class="h4 mb-2">Cảnh báo ngân sách</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Ngân sách">
+        <a class="nav-link" href="../budgets/personal.php">Cá nhân</a>
+        <a class="nav-link" href="../budgets/family.php">Gia đình</a>
+        <a class="nav-link" href="../budgets/tracking.php">Theo dõi</a>
+        <a class="nav-link active" href="budget_alerts.php">Cảnh báo</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Xem các ngân sách đang an toàn, sắp đạt giới hạn hoặc đã vượt hạn mức trong kỳ.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-xl-10">
 
 
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white">
-                    <strong>Cảnh báo ngân sách</strong>
-                </div>
+                <!-- Tiêu đề card đã gộp vào h1 phía trên (tránh tiêu đề lặp). -->
                 <div class="card-body p-4">
 
 
@@ -226,5 +237,3 @@ require_once __DIR__ . '/../includes/header.php';
 
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-
