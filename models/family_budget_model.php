@@ -221,5 +221,9 @@ function createFamilyBudget($pdo, $userId, $familyId, $categoryId, $amountLimit,
     $stmt->bindValue(':year', (int) $year, PDO::PARAM_INT);
 
 
+<<<<<<< Updated upstream
     return $stmt->execute();
 }
+=======
+    return $stmt->execute();}
+>>>>>>> Stashed changes
