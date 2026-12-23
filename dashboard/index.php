@@ -3,8 +3,7 @@
 
 /**
  * US20-01 – Trang Dashboard tổng quan tài chính (tổng thu, chi, số dư).
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03
-/dashboard/index.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/dashboard/index.php
  *
  * - Nạp sẵn dữ liệu qua summary_process.php (require_once ở đầu file):
  *   $summary, $sqlTotals, $filters, $periodLabel, $membership, $errorMessage.
@@ -43,20 +42,31 @@ if ($filters['scope'] === 'family') {
     }
 }
 ?>
+    <h1 class="h4 mb-2">Tổng quan tài chính</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Tổng quan">
+        <a class="nav-link active" href="index.php">Tổng quan</a>
+        <a class="nav-link" href="budget_alerts.php">Cảnh báo ngân sách</a>
+        <a class="nav-link" href="../reports/category_chart.php">Biểu đồ chi tiêu</a>
+        <a class="nav-link" href="../reports/monthly.php">Báo cáo thu chi</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Theo dõi tổng thu, tổng chi và số dư theo kỳ — áp dụng cho cá nhân hoặc cả gia đình.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-xl-10">
 
 
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white">
-                    <strong>Tổng quan tài chính</strong>
-                </div>
+                <!-- Tiêu đề card đã gộp vào h1 phía trên (tránh tiêu đề lặp). -->
                 <div class="card-body p-4">
 
 
-                    <!-- Tiêu đề + nhãn phạm vi + kỳ thống kê -->
+                    <!-- Nhãn phạm vi + kỳ thống kê -->
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <h1 class="h4 mb-0">Tổng quan tài chính</h1>
                         <span class="badge bg-info text-dark">
                             <?= htmlspecialchars($scopeLabel, ENT_QUOTES, 'UTF-8'); ?>
                         </span>
@@ -186,6 +196,3 @@ if ($filters['scope'] === 'family') {
 
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-
-

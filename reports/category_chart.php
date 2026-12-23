@@ -41,20 +41,29 @@ if ($filters['scope'] === 'family') {
     }
 }
 ?>
+    <h1 class="h4 mb-2">Biểu đồ chi tiêu theo danh mục</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Báo cáo">
+        <a class="nav-link active" href="category_chart.php">Biểu đồ danh mục</a>
+        <a class="nav-link" href="monthly.php">Báo cáo thu chi tháng</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Phân bổ chi tiêu theo từng danh mục dưới dạng biểu đồ tròn hoặc biểu đồ cột.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-xl-10">
 
 
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white">
-                    <strong>Biểu đồ chi tiêu theo danh mục</strong>
-                </div>
+                <!-- Tiêu đề card đã gộp vào h1 phía trên (tránh tiêu đề lặp). -->
                 <div class="card-body p-4">
 
 
-                    <!-- Tiêu đề + nhãn phạm vi + kỳ thống kê -->
+                    <!-- Nhãn phạm vi + kỳ thống kê -->
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <h1 class="h4 mb-0">Biểu đồ chi tiêu theo danh mục</h1>
                         <span class="badge bg-info text-dark">
                             <?= htmlspecialchars($scopeLabel, ENT_QUOTES, 'UTF-8'); ?>
                         </span>
@@ -176,5 +185,3 @@ if ($filters['scope'] === 'family') {
 
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-
