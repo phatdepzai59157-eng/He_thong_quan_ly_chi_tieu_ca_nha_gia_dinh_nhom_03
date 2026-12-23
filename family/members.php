@@ -1,5 +1,6 @@
 <?php
 
+
 /**
  * US13-01 – Trang hiển thị danh sách thành viên gia đình.
  * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/family/members.php
@@ -20,17 +21,33 @@
  * - create.php, ../transactions/list.php, ../auth/profile.php, ../auth/logout.php
  */
 
+
 require_once __DIR__ . '/members_process.php';
+
 
 // Lỗi truy cập (hoặc chưa có nhóm) -> hiển thị Alert thay vì bảng.
 $hasError = ($errorMessage !== '' || $family === false);
 ?>
 <?php $pageTitle = 'Danh sách thành viên gia đình'; ?>
 <?php require_once __DIR__ . '/../includes/header.php'; ?>
+    <h1 class="h4 mb-2">Danh sách thành viên gia đình</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Gia đình">
+        <a class="nav-link" href="create.php">Nhóm của tôi</a>
+        <a class="nav-link" href="invite.php">Mời &amp; Tham gia</a>
+        <a class="nav-link active" href="members.php">Thành viên</a>
+        <a class="nav-link" href="permissions.php">Phân quyền</a>
+        <a class="nav-link" href="leave.php">Rời nhóm</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Xem danh sách thành viên, vai trò và ngày tham gia của nhóm gia đình.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-lg-9 col-xl-8">
 
-            <h1 class="h4 mb-3">Danh sách thành viên gia đình</h1>
 
             <?php if ($hasError): ?>
                 <!-- Lỗi truy cập / chưa có nhóm gia đình. -->
@@ -65,6 +82,7 @@ $hasError = ($errorMessage !== '' || $family === false);
                     </div>
                 </div>
 
+
                 <!-- Bảng danh sách thành viên. -->
                 <div class="card shadow-sm mb-3">
                     <div class="card-body p-0">
@@ -95,7 +113,11 @@ $hasError = ($errorMessage !== '' || $family === false);
                 </div>
             <?php endif; ?>
 
+
         </div>
     </div>
 
+
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+
+

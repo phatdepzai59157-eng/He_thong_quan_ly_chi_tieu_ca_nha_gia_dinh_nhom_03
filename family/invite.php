@@ -47,12 +47,27 @@ $canRegenerate = ($currentMembership !== false
 $pageTitle = 'Mời thành viên & Tham gia nhóm';
 require_once __DIR__ . '/../includes/header.php';
 ?>
+    <h1 class="h4 mb-2">Mời thành viên &amp; Tham gia nhóm</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Gia đình">
+        <a class="nav-link" href="create.php">Nhóm của tôi</a>
+        <a class="nav-link active" href="invite.php">Mời &amp; Tham gia</a>
+        <a class="nav-link" href="members.php">Thành viên</a>
+        <a class="nav-link" href="permissions.php">Phân quyền</a>
+        <a class="nav-link" href="leave.php">Rời nhóm</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Chia sẻ mã mời với người thân, hoặc nhập mã mời để tham gia nhóm gia đình đã có.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-lg-9 col-xl-7">
 
 
+            <!-- Tiêu đề card đã gộp vào h1 phía trên (tránh tiêu đề lặp). -->
             <div class="card shadow-sm">
-                <div class="card-header bg-white"><strong>Mời thành viên &amp; Tham gia nhóm</strong></div>
                 <div class="card-body p-4">
                     <?php require_once __DIR__ . '/../includes/form_family_invite.php'; ?>
                 </div>

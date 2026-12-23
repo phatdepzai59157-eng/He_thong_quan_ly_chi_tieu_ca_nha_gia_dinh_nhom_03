@@ -3,8 +3,7 @@
 
 /**
  * US15-01 – Giao diện quản lý vai trò thành viên nhóm gia đình.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03
-/family/permissions.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/family/permissions.php
  *
  * - Chặn người dùng chưa đăng nhập bằng requireLogin().
  * - Nạp $actorMembership, tính $canManagePermissions + $allowedActions,
@@ -56,6 +55,21 @@ $members = ($actorMembership !== false)
 $pageTitle = 'Phân quyền thành viên';
 require_once __DIR__ . '/../includes/header.php';
 ?>
+    <h1 class="h4 mb-2">Phân quyền thành viên</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Gia đình">
+        <a class="nav-link" href="create.php">Nhóm của tôi</a>
+        <a class="nav-link" href="invite.php">Mời &amp; Tham gia</a>
+        <a class="nav-link" href="members.php">Thành viên</a>
+        <a class="nav-link active" href="permissions.php">Phân quyền</a>
+        <a class="nav-link" href="leave.php">Rời nhóm</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Phân quyền các thao tác cho thành viên theo vai trò; chỉ Owner/Admin mới chỉnh sửa được.
+    </p>
+
+
     <div class="row justify-content-center">
         <div class="col-12 col-xl-10">
 
@@ -77,5 +91,3 @@ require_once __DIR__ . '/../includes/header.php';
 
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-
