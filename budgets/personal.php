@@ -3,8 +3,7 @@
 
 /**
  * US16-01 – Trang tạo, hiển thị, lọc và chỉnh sửa ngân sách cá nhân.
- * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03
-/budgets/personal.php
+ * http://localhost/He_thong_quan_ly_chi_tieu_ca_nha_gia_dinh_nhom_03/budgets/personal.php
  *
  * - Chặn người dùng chưa đăng nhập bằng requireLogin().
  * - Chế độ chỉnh sửa qua ?edit_id= (getPersonalBudgetByIdAndUser).
@@ -72,6 +71,20 @@ $budgets = getPersonalBudgetsByUser($pdo, $userId, $filterMonth, $filterYear);
 $pageTitle = 'Ngân sách cá nhân';
 require_once __DIR__ . '/../includes/header.php';
 ?>
+    <h1 class="h4 mb-2">Ngân sách cá nhân</h1>
+
+
+    <nav class="nav nav-pills ff-subnav mb-4" aria-label="Điều hướng nhóm trang Ngân sách">
+        <a class="nav-link active" href="personal.php">Cá nhân</a>
+        <a class="nav-link" href="family.php">Gia đình</a>
+        <a class="nav-link" href="tracking.php">Theo dõi</a>
+        <a class="nav-link" href="../dashboard/budget_alerts.php">Cảnh báo</a>
+    </nav>
+    <p class="text-muted small mb-4">
+        Tạo và quản lý hạn mức chi tiêu cá nhân theo từng danh mục, từng tháng.
+    </p>
+
+
     <div class="row g-4">
         <div class="col-12 col-lg-5">
 
@@ -204,5 +217,3 @@ require_once __DIR__ . '/../includes/header.php';
 
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-
-
