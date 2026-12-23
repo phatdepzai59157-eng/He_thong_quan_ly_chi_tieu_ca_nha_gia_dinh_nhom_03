@@ -222,3 +222,4 @@ function createFamilyBudget($pdo, $userId, $familyId, $categoryId, $amountLimit,
 
 
     return $stmt->execute();
+}
