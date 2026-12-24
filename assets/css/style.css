@@ -6,66 +6,104 @@
  * những gì Bootstrap chưa mặc định hóa theo dự án.
  */
 
+
 :root {
-  /* Nền xám nhạt thống nhất cho toàn hệ thống. */
-  --ff-bg: #f5f7fb;
-  /* Bo góc thẻ thống nhất (Bootstrap 5.3 dùng --bs-card-border-radius). */
-  --bs-card-border-radius: 0.75rem;
+    /* Nền xám nhạt thống nhất cho toàn hệ thống. */
+    --ff-bg: #f5f7fb;
+    /* Bo góc thẻ thống nhất (Bootstrap 5.3 dùng --bs-card-border-radius). */
+    --bs-card-border-radius: 0.75rem;
 }
+
 
 /* Nền trang: dùng chung cho cả các trang chưa có navbar (login/register). */
 body,
 body.bg-light {
-  background-color: var(--ff-bg);
+    background-color: var(--ff-bg);
 }
+
 
 /* ---------------------------------------------------------------- Thẻ (card) */
 .card {
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
+
 .card-header {
-  background-color: #fff;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
-  font-weight: 600;
+    background-color: #fff;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    font-weight: 600;
 }
+
 
 /* ---------------------------------------------------------- Thanh điều hướng */
 .ff-user-name {
-  white-space: normal;
+    white-space: normal;
 }
+
 
 /* Nút Đăng xuất: không bao giờ bị cắt chữ. */
 .ff-logout,
 .ff-logout:hover,
 .ff-logout:focus {
-  white-space: nowrap;
+    white-space: nowrap;
 }
 
+
 .navbar .nav-item {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }
+
 
 /* Trên màn hình vừa, các mục menu cuộn xuống dòng thay vì bóp méo chữ. */
 @media (min-width: 992px) {
-  .navbar-expand-lg .navbar-nav {
-    flex-wrap: wrap;
-  }
+    .navbar-expand-lg .navbar-nav {
+        flex-wrap: wrap;
+    }
 }
+
 
 /* --------------------------------------------------------------- Chân trang */
 .ff-footer {
-  background-color: #fff;
+    background-color: #fff;
 }
+
 
 /* ------------------------------------------------------------ Khoảng cách trang */
 main.container {
-  padding-top: 1.5rem;
-  padding-bottom: 2.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
 }
+
 
 /* Tiêu đề trang thống nhất mọi trang. */
 main.container > .row h1.h4 {
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+
+/* ------------------------------------- Thanh điều hướng con (Sprint 4 - ff-subnav) */
+/* Nav-pills dùng chung cho các nhóm trang: Gia đình, Ngân sách, Báo cáo, Tổng quan.
+   Đặt ngay dưới tiêu đề trang (h1) cùng 1 dòng mô tả text-muted small. */
+.ff-subnav {
+    flex-wrap: wrap;
+}
+
+
+.ff-subnav .nav-link {
+    font-size: 0.9rem;
+    border-radius: 999px;
+    color: #475569;
+}
+
+
+.ff-subnav .nav-link:hover {
+    background-color: #e9eef5;
+    color: #0d6efd;
+}
+
+
+.ff-subnav .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff;
 }

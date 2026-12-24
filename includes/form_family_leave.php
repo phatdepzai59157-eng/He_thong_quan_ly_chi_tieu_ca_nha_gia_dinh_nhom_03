@@ -59,7 +59,14 @@ if (isset($_GET['success']) && $_GET['success'] !== '') {
         </li>
         <li class="mb-2">
             <strong>Vai trò:</strong>
-            <?php echo htmlspecialchars($membership['role'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
+            <?php $memberRole = (string) ($membership['role'] ?? ''); ?>
+            <?php if ($memberRole === 'admin'): ?>
+                <span class="badge bg-warning text-dark">Chủ nhóm (Owner)</span>
+            <?php elseif ($memberRole === 'member'): ?>
+                <span class="badge bg-secondary">Thành viên (Member)</span>
+            <?php else: ?>
+                <?php echo htmlspecialchars($memberRole, ENT_QUOTES, 'UTF-8'); ?>
+            <?php endif; ?>
         </li>
         <li>
             <strong>Ngày tham gia:</strong>
