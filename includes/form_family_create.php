@@ -63,7 +63,14 @@ if (isset($_GET['success']) && $_GET['success'] !== '') {
                 </li>
                 <li>
                     <strong>Vai trò:</strong>
-                    <?= htmlspecialchars($existingFamily['role'], ENT_QUOTES, 'UTF-8') ?>
+                    <?php $familyRole = (string) ($existingFamily['role'] ?? ''); ?>
+                    <?php if ($familyRole === 'admin'): ?>
+                        <span class="badge bg-warning text-dark">Chủ nhóm (Owner)</span>
+                    <?php elseif ($familyRole === 'member'): ?>
+                        <span class="badge bg-secondary">Thành viên (Member)</span>
+                    <?php else: ?>
+                        <?= htmlspecialchars($familyRole, ENT_QUOTES, 'UTF-8') ?>
+                    <?php endif; ?>
                 </li>
             </ul>
         </div>
@@ -73,11 +80,36 @@ if (isset($_GET['success']) && $_GET['success'] !== '') {
     <form action="create_process.php" method="POST">
         <div class="mb-3">
             <label for="name" class="form-label">Tên nhóm gia đình</label>
-            <input type="text" name="name" id="name" maxlength="100" class="form-control"
-                   placeholder="Ví dụ: Gia đình Nguyễn Văn A" required>
+            <div class="input-group">
+                <input type="text" name="name" id="name" maxlength="100" class="form-control"
+                       placeholder="Ví dụ: Gia đình Nguyễn Văn A" required>
+                <!-- Nút gợi ý: chỉ điền sẵn giá trị mẫu vào ô nhập (không đổi logic POST). -->
+                <button type="button" class="btn btn-outline-secondary"
+                        onclick="ffSuggestFamilyName()">Gợi ý</button>
+            </div>
+            <div class="form-text">
+                Bấm "Gợi ý" để tự điền tên nhóm mẫu, bạn vẫn có thể sửa lại trước khi tạo.
+            </div>
         </div>
 
 
         <button type="submit" class="btn btn-primary w-100">Tạo nhóm gia đình</button>
     </form>
+
+
+    <script>
+    // Gợi ý tên nhóm bằng JavaScript thuần (chỉ cập nhật giao diện ô nhập).
+    function ffSuggestFamilyName() {
+        var input = document.getElementById('name');
+        if (!input) {
+            return;
+        }
+        var fullName = <?= json_encode(
+            (string) ($_SESSION['full_name'] ?? ''),
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        ) ?>;
+        input.value = (fullName !== '') ? ('Gia đình ' + fullName) : 'Gia đình tôi';
+        input.focus();
+    }
+    </script>
 <?php endif; ?>
